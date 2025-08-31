@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="mn">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -7,17 +7,16 @@
   <meta name="description" content="A clean, single‑page charity template with one hero image, one paragraph and a warm, comforting animation." />
   <style>
     :root {
-      --bg1: #ffecd2; /* warm peach */
-      --bg2: #fcb69f; /* soft coral */
-      --bg3: #ffe1c6; /* light apricot */
-      --ink: #332720; /* warm dark brown */
+      --bg1: #ffecd2;
+      --bg2: #fcb69f;
+      --bg3: #ffe1c6;
+      --ink: #332720;
       --muted: #6b5b53;
       --card: #ffffff;
       --radius: 20px;
       --shadow: 0 20px 60px rgba(0,0,0,.12);
     }
 
-    /* Page base */
     html, body { height: 100%; }
     body {
       margin: 0;
@@ -31,7 +30,6 @@
       padding: 24px;
     }
 
-    /* Respect reduced motion */
     @media (prefers-reduced-motion: reduce) {
       body { animation: none; }
       .hero__img { animation: none; }
@@ -65,7 +63,6 @@
       height: 100%;
       object-fit: cover;
       filter: saturate(1.05) contrast(1.02);
-      /* gentle warm glow */
       box-shadow: 0 0 0 rgba(252, 94, 43, 0.0);
       animation: glow 6s ease-in-out infinite;
     }
@@ -111,19 +108,35 @@
     }
 
     .cta {
+      position: relative;
       display: inline-block;
       padding: 12px 18px;
       border-radius: 999px;
       border: 0;
-      background: linear-gradient(90deg, #ff7a59, #ff9966);
+      background: linear-gradient(90deg, #F20401, #ff7a59);
       color: white;
       font-weight: 600;
       text-decoration: none;
-      box-shadow: 0 10px 25px rgba(255, 122, 89, 0.35);
+      box-shadow: 0 10px 25px rgba(242, 4, 1, 0.35);
       transition: transform .15s ease, box-shadow .15s ease, filter .2s ease;
+      cursor: pointer;
+      overflow: visible;
     }
-    .cta:hover { transform: translateY(-1px); box-shadow: 0 14px 30px rgba(255, 122, 89, 0.45); }
-    .cta:active { transform: translateY(0); box-shadow: 0 8px 18px rgba(255, 122, 89, 0.35); }
+    .cta:hover { transform: translateY(-1px); box-shadow: 0 14px 30px rgba(242, 4, 1, 0.45); }
+    .cta:active { transform: translateY(0); box-shadow: 0 8px 18px rgba(242, 4, 1, 0.35); }
+
+    .heart {
+      position: absolute;
+      font-size: 14px;
+      color: #F20401;
+      opacity: 0;
+      animation: floatHeart 1s ease forwards;
+    }
+
+    @keyframes floatHeart {
+      0% { opacity: 1; transform: translateY(0) scale(1); }
+      100% { opacity: 0; transform: translateY(-30px) scale(1.5); }
+    }
 
     .footer {
       text-align: center;
@@ -133,38 +146,75 @@
       padding: 10px 0 0;
     }
 
-    /* Small screens */
     @media (max-width: 480px) {
       .body { padding: 20px; }
+      .title { font-size: 20px; }
+      .lede { font-size: 14px; }
+      .cta { width: 100%; text-align: center; padding: 14px; font-size: 16px; }
     }
   </style>
 </head>
 <body>
-  <!--
-    ✅ How to use:
-    1) Replace the image src below with your photo (recommended 1600×900 or larger).
-    2) Edit the <p class="lede"> paragraph with your message.
-    3) Optional: change the <a class="cta"> link or remove it.
-  -->
-
   <main class="card" role="main">
     <section class="hero" aria-label="Featured image">
       <img
         class="hero__img"
-        src="https://images.unsplash.com/photo-1526256262350-7da7584cf5eb?q=80&w=1920&auto=format&fit=crop"
-        alt="Hands gently holding a heart-shaped symbol, conveying warmth and care."
+        src="eej4.png"
+        alt="Charity Image"
       />
-      <span class="badge" aria-hidden="true">Together, we heal</span>
+      <span class="badge" aria-hidden="true">Сүнжидмаад амьдрал бэлэглэе аян</span>
     </section>
 
     <section class="body" aria-label="Story">
-      <h1 class="title">A small gift can change a life</h1>
+      <h1 class="title">Таны сэтгэлийн тус бидэнд итгэл бэлэглэнэ.</h1>
       <p class="lede">
-        Your contribution brings warmth, treatment, and hope to families in need. We keep things simple—one story, one goal, and full transparency.
+Хандивын данс: Хаан банк /IBAN 41000500/ 5023561077 <br>
+Эрдэнэ-Очирын Дагвасүрэн /нөхөр/
+Холбоо барих дугаар: 90892199 <br><br>
+данс хуулах - 410005005023561077
       </p>
-      <a class="cta" href="#" aria-label="Donate now">Donate</a>
-      <div class="footer">Thank you for your kindness ❤</div>
+      <button class="cta" id="copyBtn">данс хуулах</button>
+      <div class="footer">Танд баярлалаа ❤</div>
     </section>
   </main>
+
+  <script>
+    document.getElementById('copyBtn').addEventListener('click', function() {
+      const account = "410005005023561077";
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(account).then(() => {
+          alert('Данс амжилттай хууллаа: ' + account);
+        }).catch(err => {
+          fallbackCopy(account);
+        });
+      } else {
+        fallbackCopy(account);
+      }
+    });
+
+    function fallbackCopy(text) {
+      const input = document.createElement('input');
+      input.value = text;
+      document.body.appendChild(input);
+      input.select();
+      document.execCommand('copy');
+      document.body.removeChild(input);
+      alert('Данс амжилттай хууллаа: ' + text);
+    }
+
+    // hearts effect
+    const btn = document.getElementById('copyBtn');
+    btn.addEventListener('mouseenter', () => {
+      for (let i = 0; i < 4; i++) {
+        const heart = document.createElement('span');
+        heart.className = 'heart';
+        heart.innerHTML = '❤';
+        heart.style.left = (Math.random() * 40) + 'px';
+        heart.style.top = '-10px';
+        btn.appendChild(heart);
+        setTimeout(() => heart.remove(), 1000);
+      }
+    });
+  </script>
 </body>
 </html>
