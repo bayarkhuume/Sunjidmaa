@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Charity | One‑Page Template</title>
+  <meta name="description" content="A clean, single‑page charity template with one hero image, one paragraph and a warm, comforting animation." />
+  <style>
+    :root {
+      --bg1: #ffecd2; /* warm peach */
+      --bg2: #fcb69f; /* soft coral */
+      --bg3: #ffe1c6; /* light apricot */
+      --ink: #332720; /* warm dark brown */
+      --muted: #6b5b53;
+      --card: #ffffff;
+      --radius: 20px;
+      --shadow: 0 20px 60px rgba(0,0,0,.12);
+    }
+
+    /* Page base */
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      color: var(--ink);
+      background: linear-gradient(120deg, var(--bg1), var(--bg2), var(--bg3));
+      background-size: 200% 200%;
+      animation: warmth 18s ease-in-out infinite;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+
+    /* Respect reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      body { animation: none; }
+      .hero__img { animation: none; }
+      .badge { animation: none; }
+    }
+
+    @keyframes warmth {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    .card {
+      width: min(920px, 100%);
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: clip;
+    }
+
+    .hero {
+      position: relative;
+      aspect-ratio: 16/9;
+      background: #f7f2ef;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+
+    .hero__img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: saturate(1.05) contrast(1.02);
+      /* gentle warm glow */
+      box-shadow: 0 0 0 rgba(252, 94, 43, 0.0);
+      animation: glow 6s ease-in-out infinite;
+    }
+
+    @keyframes glow {
+      0%, 100% { box-shadow: 0 0 0 rgba(252, 94, 43, 0.0); transform: scale(1); }
+      50% { box-shadow: 0 30px 80px rgba(252, 94, 43, 0.25); transform: scale(1.01); }
+    }
+
+    .badge {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      background: rgba(255, 255, 255, 0.85);
+      color: var(--ink);
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 14px;
+      backdrop-filter: blur(6px);
+      animation: floaty 7s ease-in-out infinite;
+    }
+
+    @keyframes floaty {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    .body {
+      padding: 28px 28px 32px;
+    }
+
+    .title {
+      margin: 0 0 8px;
+      font-size: clamp(22px, 2.5vw, 32px);
+      line-height: 1.2;
+      letter-spacing: 0.2px;
+    }
+
+    .lede {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: clamp(14px, 2vw, 16px);
+    }
+
+    .cta {
+      display: inline-block;
+      padding: 12px 18px;
+      border-radius: 999px;
+      border: 0;
+      background: linear-gradient(90deg, #ff7a59, #ff9966);
+      color: white;
+      font-weight: 600;
+      text-decoration: none;
+      box-shadow: 0 10px 25px rgba(255, 122, 89, 0.35);
+      transition: transform .15s ease, box-shadow .15s ease, filter .2s ease;
+    }
+    .cta:hover { transform: translateY(-1px); box-shadow: 0 14px 30px rgba(255, 122, 89, 0.45); }
+    .cta:active { transform: translateY(0); box-shadow: 0 8px 18px rgba(255, 122, 89, 0.35); }
+
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      color: #5b4a42;
+      opacity: 0.8;
+      padding: 10px 0 0;
+    }
+
+    /* Small screens */
+    @media (max-width: 480px) {
+      .body { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <!--
+    ✅ How to use:
+    1) Replace the image src below with your photo (recommended 1600×900 or larger).
+    2) Edit the <p class="lede"> paragraph with your message.
+    3) Optional: change the <a class="cta"> link or remove it.
+  -->
+
+  <main class="card" role="main">
+    <section class="hero" aria-label="Featured image">
+      <img
+        class="hero__img"
+        src="https://images.unsplash.com/photo-1526256262350-7da7584cf5eb?q=80&w=1920&auto=format&fit=crop"
+        alt="Hands gently holding a heart-shaped symbol, conveying warmth and care."
+      />
+      <span class="badge" aria-hidden="true">Together, we heal</span>
+    </section>
+
+    <section class="body" aria-label="Story">
+      <h1 class="title">A small gift can change a life</h1>
+      <p class="lede">
+        Your contribution brings warmth, treatment, and hope to families in need. We keep things simple—one story, one goal, and full transparency.
+      </p>
+      <a class="cta" href="#" aria-label="Donate now">Donate</a>
+      <div class="footer">Thank you for your kindness ❤</div>
+    </section>
+  </main>
+</body>
+</html>
